@@ -33,4 +33,7 @@ python run.py all
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://drive.google.com/file/d/1-tgEM2fUq4EpTqFlWuC0CJnQaY0nB9QB/view?usp=sharing
+
+- Dài 1 phút 21 giây, quay cửa sổ terminal trên laptop, lệnh chạy thật ở commit `3ab65c5`, phụ đề tiếng Việt thay lời dẫn. Gồm nhịp 2 (C-006), nhịp 3 (C-008, bản v0 rồi bản cuối) và nhịp 4 ngắn (`run.py all`).
+- Trên laptop dùng `py -3.15` thay cho `python`; kết quả từng ca trùng với bản chạy trên cloud.
