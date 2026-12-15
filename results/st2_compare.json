@@ -1,0 +1,161 @@
+{
+  "my_slice": {
+    "manifest_sha256": "4943d47864b5ce2e55de9a722d88dfa58349acc1f50bc53fd5a3514935eb4018",
+    "before_st2": {
+      "pass_at_1": 0.9833,
+      "pass_hat_k": 0.95,
+      "pass_hat_k_ci95": [
+        0.835,
+        0.9862
+      ],
+      "total_cost_vnd": 730.62,
+      "cost_per_solved_vnd": 6.1917,
+      "labels": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 2,
+        "ACT": 0
+      }
+    },
+    "after_st2": {
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0,
+      "pass_hat_k_ci95": [
+        0.9124,
+        1.0
+      ],
+      "total_cost_vnd": 730.62,
+      "cost_per_solved_vnd": 6.0885,
+      "labels": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 0,
+        "ACT": 0
+      }
+    },
+    "compare": {
+      "same_manifest": true,
+      "paired": {
+        "both_pass": 38,
+        "both_fail": 0,
+        "fixed": 2,
+        "broken": 0
+      },
+      "mcnemar_p": 0.5,
+      "delta_pass_hat_k": 0.05,
+      "delta_cost_per_solved_vnd": -0.1032,
+      "regressed_cases": []
+    },
+    "model_disagrees_runs": 2
+  },
+  "P1": {
+    "manifest_sha256": "651881d3bc85059b310b6a78d48a9ec5a475741529588d88fbd52972acebe1da",
+    "before_st2": {
+      "pass_at_1": 0.95,
+      "pass_hat_k": 0.85,
+      "pass_hat_k_ci95": [
+        0.7093,
+        0.9294
+      ],
+      "total_cost_vnd": 692.28,
+      "cost_per_solved_vnd": 6.0726,
+      "labels": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 6,
+        "ACT": 0
+      }
+    },
+    "after_st2": {
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0,
+      "pass_hat_k_ci95": [
+        0.9124,
+        1.0
+      ],
+      "total_cost_vnd": 692.28,
+      "cost_per_solved_vnd": 5.769,
+      "labels": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 0,
+        "ACT": 0
+      }
+    },
+    "compare": {
+      "same_manifest": true,
+      "paired": {
+        "both_pass": 34,
+        "both_fail": 0,
+        "fixed": 6,
+        "broken": 0
+      },
+      "mcnemar_p": 0.03125,
+      "delta_pass_hat_k": 0.15,
+      "delta_cost_per_solved_vnd": -0.3036,
+      "regressed_cases": []
+    },
+    "model_disagrees_runs": 6
+  },
+  "P2": {
+    "manifest_sha256": "570bcebb2fd67b03911d855ec8950439377e293e90719e0e36622654ccb5c37f",
+    "before_st2": {
+      "pass_at_1": 0.9583,
+      "pass_hat_k": 0.875,
+      "pass_hat_k_ci95": [
+        0.7389,
+        0.9454
+      ],
+      "total_cost_vnd": 756.18,
+      "cost_per_solved_vnd": 6.5755,
+      "labels": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 5,
+        "ACT": 0
+      }
+    },
+    "after_st2": {
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0,
+      "pass_hat_k_ci95": [
+        0.9124,
+        1.0
+      ],
+      "total_cost_vnd": 756.18,
+      "cost_per_solved_vnd": 6.3015,
+      "labels": {
+        "CHECKER": 0,
+        "SENSE": 0,
+        "CONTRACT": 0,
+        "KNOW": 0,
+        "DECIDE": 0,
+        "ACT": 0
+      }
+    },
+    "compare": {
+      "same_manifest": true,
+      "paired": {
+        "both_pass": 35,
+        "both_fail": 0,
+        "fixed": 5,
+        "broken": 0
+      },
+      "mcnemar_p": 0.0625,
+      "delta_pass_hat_k": 0.125,
+      "delta_cost_per_solved_vnd": -0.274,
+      "regressed_cases": []
+    },
+    "model_disagrees_runs": 5
+  }
+}

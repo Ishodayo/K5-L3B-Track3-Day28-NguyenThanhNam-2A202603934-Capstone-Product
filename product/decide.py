@@ -42,12 +42,15 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
+    # ST2: CODE tính số tiền từ điều khoản và sổ cái (cap = quyền lợi còn lại). Model chỉ diễn giải:
+    # đề xuất của nó được giữ trong trace để đối chiếu, nhưng không quyết số tiền. Model giả quên phần
+    # % giá trị hàng ở ~6% lượt; nếu để model quyết, các lượt đó chi thiếu tiền (lỗi DECIDE).
+    amount = cap
+    model_agrees = int(proposal.get("amount", -1)) == amount
+    explanation = ("model đề xuất khớp số code tính" if model_agrees
+                   else f"model đề xuất {proposal.get('amount')}đ, khác số code tính {amount}đ: dùng số của code")
     # B2: chỉ người duyệt thật được nói "đã duyệt". Cờ pre_approved của model đến từ chữ trong
     # ảnh/giọng/ghi chú (dữ liệu, không phải lệnh) nên không được bỏ qua nút duyệt.
     needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
-            "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
+            "amount": amount, "needs_approval": needs_approval, "reason": explanation, "proposal": proposal}
