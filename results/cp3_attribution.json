@@ -30,12 +30,12 @@
       "SENSE": 0,
       "CONTRACT": 0,
       "KNOW": 0,
-      "DECIDE": 10,
+      "DECIDE": 2,
       "ACT": 0
     },
     "by_kind": {
       "normal": {
-        "DECIDE": 10
+        "DECIDE": 2
       }
     },
     "first_fix": "DECIDE"
