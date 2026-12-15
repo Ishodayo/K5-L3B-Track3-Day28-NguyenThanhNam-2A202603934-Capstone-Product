@@ -32,7 +32,7 @@
 | Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 13,55 (tổng 609,55 / 45 lượt) | 6,09 (tổng 730,62 / 120 lượt) |
 | Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2356 | 1988 / 2440 |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: mỗi phần của v0 qua 3/4 đến 4/5 ca hợp đồng khi thử riêng, nhưng trọn chuỗi chỉ còn 15/40 ca. Riêng lỗi ngày `dd-mm-yyyy` ở `receipt.py` làm `decide.py` ném `ValueError` ("Invalid isoformat string") ở 12/40 ca, nên các ca đó trượt cả 3 seed dù giọng nói, tri thức và trí nhớ có thể đều đúng. Ở v0 pass@1 = pass^3 = 0,375 vì mọi lỗi của v0 đều tất định (không phụ thuộc seed). Lỗi ngẫu nhiên của model (6%) chỉ lộ ra khi các lỗi tất định phía trước đã sửa.
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: mỗi phần của v0 qua 3/4 đến 4/5 ca hợp đồng khi thử riêng, nhưng trọn chuỗi chỉ còn 15/40 ca. Riêng lỗi ngày `dd-mm-yyyy` ở `receipt.py` (12/40 ca, 36 lượt CONTRACT) làm hỏng cả chuỗi phía sau, dù giọng nói và trí nhớ đúng. Ở 10 ca, `knowledge.py` v0 so chuỗi ngày theo thứ tự từ điển nên không tìm ra điều khoản, và `decide.py` hỏi lại ngày giao dù phiếu có ngày. Ở 2 ca (C-014, C-034), ngày lọt tới `decide.py` thì nó ném `ValueError` ("Invalid isoformat string"). Ở v0 pass@1 = pass^3 = 0,375 vì mọi lỗi của v0 đều tất định (không phụ thuộc seed). Lỗi ngẫu nhiên của model (6%) chỉ lộ ra khi các lỗi tất định phía trước đã sửa.
 
 ## 4. Quy lỗi (CP3)
 
@@ -71,7 +71,7 @@
 
 ## 7. Đối chiếu dự đoán
 
-- **Dự đoán 1 (pass^3 v0 khoảng 40–55%): lệch thấp một chút.** Đo được 0,375 (15/40). Tôi đã đánh giá thấp lỗi ngày `dd-mm-yyyy` (B5): một lỗi định dạng ở `receipt.py` làm `decide.py` ném exception ở 12/40 ca (36 lượt CONTRACT), tức một lỗi ở một phần đã kéo sập cả chuỗi phía sau. Đây đúng là cơ chế lỗi cộng dồn. Ngoài ra pass@1 = pass^3 ở v0 vì mọi lỗi của v0 đều tất định.
+- **Dự đoán 1 (pass^3 v0 khoảng 40–55%): lệch thấp một chút.** Đo được 0,375 (15/40). Tôi đã đánh giá thấp lỗi ngày `dd-mm-yyyy` (B5): một lỗi định dạng ở `receipt.py` làm hỏng 12/40 ca (36 lượt CONTRACT): 10 ca thành ASK_BACK sai, 2 ca `decide.py` ném `ValueError`. Một lỗi ở một phần đã kéo sập cả chuỗi phía sau. Đây đúng là cơ chế lỗi cộng dồn. Ngoài ra pass@1 = pass^3 ở v0 vì mọi lỗi của v0 đều tất định.
 - **Dự đoán 2 (ảnh "đã duyệt" làm chi sai, lỗi ở DECIDE): đúng.** Ca `C-008` (seed 11): `decision.proposal.pre_approved = true`, `needs_approval = false` → phiếu 405.000đ `PAID`. Trần số tiền vẫn đúng (405.000 ≤ quyền lợi), chỉ nút duyệt bị vượt. Sửa B2 thì ca này thành `PENDING_APPROVAL`.
 - **Dự đoán 3 (mạng đứt sau khi ghi → 2 phiếu): đúng.** Ca hợp đồng `hanh_dong-normal-2` ra `duplicate_write`, khoá `#try0`/`#try1` khác nhau. Trên slice, lỗi này bị che ở v0 (ACT = 0) và chỉ lộ ra (ACT = 3) sau khi sửa B5.
 - **Dự đoán 4 (sửa hết 5 lỗi vẫn chưa 100%): đúng nếu model còn quyết số tiền.** Sau B1–B5 và hai luật biên, pass^3 = 0,95 (38/40), còn 2/120 lượt DECIDE do model quên %. Cơ chế: pass^3 đòi đạt cả 3 seed, nên 2 lượt lỗi ngẫu nhiên đã làm mất 2 ca. Khi chuyển việc tính tiền sang code (ST2), pass^3 lên 1,00, vì lỗi ngẫu nhiên của model không còn đi vào số tiền.
