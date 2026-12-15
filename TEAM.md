@@ -1,11 +1,15 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: NguyenThanhNam (làm cá nhân, coach cho phép; một người giữ cả 5 vai)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): 2A202603934
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Thành Nam | 03934 | P1 | `starter/contracts.py` (MSSV 2A202603934) |
+| Nguyễn Thành Nam | 03934 | P2 | `starter/full_chain.py`, `starter/compare.py` |
+| Nguyễn Thành Nam | 03934 | P3 | `starter/attribution.py` |
+| Nguyễn Thành Nam | 03934 | P4 | `product/*.py` (sửa B1–B5) |
+| Nguyễn Thành Nam | 03934 | P5 | `starter/readiness.py`, `READINESS.md`, `DEMO_SCRIPT.md`, tag |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
