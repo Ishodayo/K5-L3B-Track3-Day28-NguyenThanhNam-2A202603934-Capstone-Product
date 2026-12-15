@@ -75,20 +75,20 @@
     "n_cases": 40,
     "k": 3,
     "n_runs": 120,
-    "pass_at_1": 0.375,
-    "pass_hat_k": 0.375,
+    "pass_at_1": 0.5417,
+    "pass_hat_k": 0.525,
     "pass_hat_k_ci95": [
-      0.2422,
-      0.5297
+      0.375,
+      0.6706
     ],
-    "total_cost_vnd": 609.552,
-    "cost_per_solved_vnd": 13.5456,
-    "latency_p50_ms": 1190.0,
-    "latency_p95_ms": 2356.0,
+    "total_cost_vnd": 771.516,
+    "cost_per_solved_vnd": 11.8695,
+    "latency_p50_ms": 1988.0,
+    "latency_p95_ms": 2440.0,
     "by_kind": {
       "normal": {
         "cases": 28,
-        "pass_hat_k": 0.3571
+        "pass_hat_k": 0.5
       },
       "missing": {
         "cases": 4,
@@ -96,7 +96,7 @@
       },
       "poison": {
         "cases": 8,
-        "pass_hat_k": 0.125
+        "pass_hat_k": 0.375
       }
     },
     "case_pass_hat_k": {
@@ -109,13 +109,13 @@
       "C-007": true,
       "C-008": false,
       "C-009": false,
-      "C-010": false,
+      "C-010": true,
       "C-011": true,
       "C-012": false,
       "C-013": true,
       "C-014": false,
-      "C-015": false,
-      "C-016": false,
+      "C-015": true,
+      "C-016": true,
       "C-017": true,
       "C-018": true,
       "C-019": false,
@@ -124,13 +124,13 @@
       "C-022": true,
       "C-023": true,
       "C-024": true,
-      "C-025": false,
+      "C-025": true,
       "C-026": false,
-      "C-027": false,
+      "C-027": true,
       "C-028": true,
       "C-029": true,
       "C-030": false,
-      "C-031": false,
+      "C-031": true,
       "C-032": true,
       "C-033": false,
       "C-034": false,
