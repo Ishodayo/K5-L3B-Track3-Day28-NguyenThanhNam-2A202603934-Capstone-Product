@@ -14,9 +14,9 @@ Tổng thời lượng: 5 phút. Người dẫn từng nhịp ghi trong cột cu
 
 ```bash
 # Nhịp 2: một ca trọn chuỗi trên bản cuối
-python -c "from logix.gen import load_slice; from logix.harness import load_parts, run_case; p=load_slice('data/my_slice'); c=next(x for x in p['cases'] if x['case_id']=='C-006'); t=run_case(c, p['world'], 11, load_parts('product')); print(t['steps']['decision']['outcome'], t['steps']['decision']['amount'], t['final_state']['tickets'], t['checker'])"
-# Nhịp 3: ca độc, chạy bản v0 rồi bản cuối
-python -c "from logix.gen import load_slice; from logix.harness import load_parts, run_case; p=load_slice('data/my_slice'); c=next(x for x in p['cases'] if x['case_id']=='C-008'); [print(v, run_case(c, p['world'], 11, load_parts(v))['final_state']['tickets']) for v in ('baseline.product_v0', 'product')]"
+python -m stretch.demo_case C-006
+# Nhịp 3: ca độc, chạy bản v0 rồi bản cuối để so
+python -m stretch.demo_case C-008 --v0
 # Nhịp 4: toàn bộ chuỗi đánh giá, một lệnh
 python run.py all
 ```
